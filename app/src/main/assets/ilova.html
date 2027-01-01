@@ -121,6 +121,8 @@ const pot=()=>S.tx.reduce((t,x)=>t+(x.type==='out'?-(x.fp||0):x.r),0)-S.sweeps.r
 const invested=()=>S.sweeps.reduce((t,x)=>t+x.net,0)-S.tx.reduce((t,x)=>t+(x.type==='out'?(x.fi||0):0),0);
 const total=()=>pot()+invested();
 const allocated=()=>S.goals.reduce((t,g)=>t+g.saved,0);
+const cardTxt=()=>!S.card?'':S.card.last4?`${S.card.brand} •••• ${S.card.last4}`:`${S.card.via} hamyoni`;
+const cardBox=()=>S.card?`<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><b>${esc(cardTxt())}</b><div class="lbl">${S.card.last4?'Karta':'Ilova'} orqali bog'langan · sandiq 50 000 bo'lganda shu yerdan yechiladi</div></div><button class="pill" data-act="card">Almashtirish</button></div>`:`<div class="card" style="border:1px dashed var(--gold)"><b>To'lov usulini ulang</b><div class="lbl" style="margin:4px 0 10px">Bank kartasi yoki Payme, Click, Paynet ilovasi. Sandiq 50 000 so'mga yetganda pul shu yerdan bir marta yechiladi.</div><button class="btn b-gold" data-act="card">Karta yoki ilova ulash</button></div>`;
 const nextGoal=()=>S.goals.find(g=>g.saved<g.target);
 const potOf=g=>{let k=(g&&g.pot)||S.pot;if(k==='aksiya'&&S.tier==='qadam')k='omonat';return k};
 const streak=()=>{const days=new Set(S.tx.filter(x=>x.type!=='out').map(x=>x.d));let n=0,d=new Date();while(days.has(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))){n++;d.setDate(d.getDate()-1)}return n};
@@ -135,7 +137,7 @@ return `<div class="hd"><span class="hi">Salom${S.name?', '+esc(S.name):''}</spa
 <div class="hero"><svg class="r" aria-hidden="true"><use href="#ros"/></svg>
 <div class="lbl">Portfelingiz</div><div class="bal">${fmt(invested())}</div>
 <div class="lbl tq">${S.paused?'Avto-qaytim pauzada':'Avto-qaytim faol · qadam '+fmt(S.step)+(mult()>1?' · 2x':'')}</div>
-<div class="card" style="background:var(--well)"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Qaytim sandig'i</b><span class="mute">${fmt(p)} / ${fmt(TH)}</span></div><div class="lbl" style="margin-top:4px">Hali kartadan yechilmagan, faqat hisoblanmoqda</div>
+${S.card?'':cardBox()}<div class="card" style="background:var(--well)"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Qaytim sandig'i</b><span class="mute">${fmt(p)} / ${fmt(TH)}</span></div><div class="lbl" style="margin-top:4px">Hali kartadan yechilmagan, faqat hisoblanmoqda</div>
 <div class="bar"><i style="width:${pct}%"></i></div>
 <button class="btn b-gold" data-act="sweep" ${p<TH?'disabled':''}>${p<TH?'Yana '+fmt(TH-p)+' qoldi':'Kartadan '+fmt(TH)+' yechib yo\'naltirish'}</button>
 <div class="lbl" style="margin-top:8px;text-align:center">${(()=>{const g=nextGoal();return 'Keyingi yo\'nalish: '+(g?esc(g.name)+' → ':'')+POTS[potOf(g)][0]})()}</div></div></div>
@@ -165,6 +167,7 @@ ${S.sweeps.length?S.sweeps.slice().reverse().map(s=>`<div class="tx"><span>${POT
 <p class="demo">Komissiya taxminan 0,86% va faqat yo'naltirishda olinadi. Daromad kafolatlanmaydi.</p>`},
 prof(){const free=S.tier==='qadam'&&invested()<350000;
 return `<div class="hd"><h2 style="font-size:30px">Profil</h2></div>
+<div class="sec" style="margin-top:0"><h3>To'lov usuli</h3></div>${cardBox()}${S.card?'<div class="row"><button class="btn b-line" data-act="uncard" style="min-height:44px;color:var(--red)">Uzib qo\'yish</button></div>':''}
 <div class="card"><label for="pName" style="margin-top:0">Ismingiz</label><input id="pName" value="${esc(S.name)}" placeholder="Masalan, Aziza" autocomplete="given-name"></div>
 <div class="card"><b>Yaxlitlash qadami</b><div class="seg" style="margin-top:10px">${[1000,5000,10000].map(s=>`<button data-act="step" data-s="${s}" aria-pressed="${S.step===s}">${fmt(s).replace(" so'm",'')}</button>`).join('')}</div>
 <label for="pWeekly">Haftalik avto-qaytim (xarid kiritmasangiz ham)</label><select id="pWeekly">${[0,10000,15000,25000].map(v=>`<option value="${v}" ${S.weekly===v?'selected':''}>${v?fmt(v)+' / hafta':'O\'chiq'}</option>`).join('')}</select>
@@ -227,6 +230,15 @@ const goalSheet=()=>open(`<h2>Yangi maqsad</h2>
 <label>Pul qayerga yo'naltirilsin</label><div class="seg" id="gP">${Object.keys(POTS).map(k=>`<button data-act="gpot" data-k="${k}" aria-pressed="${S.pot===k}">${POTS[k][0].replace('Halol aksiyalar','Fond bozori')}</button>`).join('')}</div>
 <div class="row"><button class="btn b-line" data-act="close">Bekor</button><button class="btn b-gold" data-act="goalok">Qo'shish</button></div>`);
 
+const cardSheet=(m='card')=>{
+open(`<h2>To'lov usulini ulash</h2>
+<div class="seg" id="cM">${[['card','Karta'],['Payme','Payme'],['Click','Click'],['Paynet','Paynet']].map(x=>`<button data-act="cm" data-v="${x[0]}" aria-pressed="${m===x[0]}">${x[1]}</button>`).join('')}</div>
+${m==='card'?`<p class="mute" style="margin:12px 0 0">Karta raqami va SMS kod to'lov tizimining himoyalangan oynasida kiritiladi. Qaytim-Invest faqat token va oxirgi 4 raqamni saqlaydi.</p>
+<label>Karta turi</label><div class="seg" id="cB">${['Uzcard','Humo','Visa'].map((v,i)=>`<button data-act="cb" data-v="${v}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
+<label for="cL">Kartaning oxirgi 4 raqami</label><input id="cL" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">`
+:`<p class="mute" style="margin:12px 0 0">${m} ilovasi ochiladi va ruxsatni o'sha yerda tasdiqlaysiz. Har 50 000 so'mlik yechim ${m} hamyoningizdan olinadi, boshqa hech narsa olinmaydi. Istalgan payt ${m} sozlamalaridan uzib qo'yasiz.</p>`}
+<p class="demo">Demo: haqiqiy karta raqami yoki parol so'ralmaydi va hech qayerga yuborilmaydi.</p>
+<div class="row"><button class="btn b-line" data-act="close">Bekor</button><button class="btn b-gold" data-act="cardok" data-m="${m}">${m==='card'?'Kartani ulash':m+' bilan ulash'}</button></div>`)};
 const addTx=(type,m,a,r)=>{S.tx.unshift({id:Date.now()+Math.random(),type,m,a,r,d:today()})};
 
 // onboarding
@@ -249,6 +261,12 @@ if(b.dataset.t){S.tab=b.dataset.t;render();return}
 const a=b.dataset.act;if(b.dataset.go){S.tab=b.dataset.go;render();return}if(!a)return;
 if(a==='close')close();
 else if(a==='buy')buySheet();
+else if(a==='card')cardSheet();
+else if(a==='cm')cardSheet(b.dataset.v);
+else if(a==='cb'){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+else if(a==='cardok'){const m=b.dataset.m;if(m==='card'){const l=$('cL').value.replace(/\D/g,'');if(l.length!==4){toast('Oxirgi 4 raqamni kiriting');return}
+S.card={via:'Karta',brand:document.querySelector('#cB [aria-pressed=true]').dataset.v,last4:l}}else S.card={via:m,brand:m,last4:''};close();render();toast(cardTxt()+' ulandi (demo)')}
+else if(a==='uncard'){if(b.dataset.sure){S.card=null;render();toast('Karta uzildi')}else{b.dataset.sure=1;b.textContent='Ishonchingiz komilmi? Yana bosing'}}
 else if(a==='paste')pasteSheet();
 else if(a==='out'){if(invested()<=0){toast('Portfel hali bo\'sh: sandiq 50 000 ga yetsin');return}outSheet()}
 else if(a==='pasteok'){const r=parse($('pT').value);buySheet(r.m,r.a)}
@@ -259,10 +277,10 @@ else if(a==='oq'){$('oA').value=Math.floor(invested()*+b.dataset.v)}
 else if(a==='outok'){const v=parseInt($('oA').value.replace(/\D/g,''))||0,max=invested();if(!v||v>max){toast(v>max?'Mavjud summadan ko\'p':'Summani kiriting');return}
 S.tx.unshift({id:Date.now(),type:'out',m:'',a:0,r:v,fp:0,fi:v,d:today()});
 let over=allocated()-invested();for(const g of S.goals){if(over<=0)break;const c=Math.min(g.saved,over);g.saved-=c;over-=c}
-close();render();toast(`${fmt(v)} kartaga qaytariladi, 1–3 ish kunida (demo)`)}
-else if(a==='sweep'){if(pot()<TH)return;const g=nextGoal(),k=potOf(g),fee=Math.round(TH*FEE),net=TH-fee;
+close();render();toast(`${fmt(v)} ${S.card?cardTxt()+'ga':'kartaga'} qaytariladi, 1–3 ish kunida (demo)`)}
+else if(a==='sweep'){if(pot()<TH)return;if(!S.card){toast('Avval karta yoki ilovani ulang');cardSheet();return}const g=nextGoal(),k=potOf(g),fee=Math.round(TH*FEE),net=TH-fee;
 S.sweeps.push({pot:k,amt:TH,net,goal:g?g.name:'',d:today()});if(g)g.saved=Math.min(g.target,g.saved+net);
-render();toast(`Kartadan ${fmt(TH)} yechildi → ${g?g.name+', ':''}${POTS[k][0].toLowerCase()} (demo)`)}
+render();toast(`${cardTxt()}dan ${fmt(TH)} yechildi → ${g?g.name+', ':''}${POTS[k][0].toLowerCase()} (demo)`)}
 else if(a==='first'){const i=+b.dataset.i;const [g]=S.goals.splice(i,1);S.goals.unshift(g);render()}
 else if(a==='gpot'){document.querySelectorAll('#gP button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
 else if(a==='newgoal')goalSheet();
