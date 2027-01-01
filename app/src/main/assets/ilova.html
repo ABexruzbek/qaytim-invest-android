@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1c48">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Qaytim-Invest ilovasi</title>
+<meta name="claude:search" content="Qaytim-Invest mobil ilovasining ishlaydigan demo versiyasi: xarid qo'shasiz yoki bank bildirishnomasi matnini qo'yasiz, qaytim yaxlitlanib sandiqqa tushadi, 50 000 so'mda savatga yo'naltiriladi. Maqsadlar, portfel, yechib olish va tariflar bor, ma'lumot brauzerda saqlanadi. To'q ko'k, firuza va oltin rangli, girih naqshli round-up jamg'arma ilovasi.">
+<script>try{var t=localStorage.getItem("qaytim_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#0a1c48;--navy2:#0f2457;--card:#18306b;--deep:#061028;--line:#2a4590;--sep:#1d3577;--well:#0a1c48;--tabbg:rgba(6,16,40,.97);--tq:#35c9bf;--tqt:#35c9bf;--gold:#e9bd5b;--goldt:#e9bd5b;--ink:#f6f1e3;--mute:#b9c6e6;--red:#ff8f8f;--pop:#f6f1e3}
+html[data-theme=light]{--navy:#f7f2e6;--navy2:#fffdf7;--card:#efe6d2;--deep:#e8dfca;--line:#cbbf9f;--sep:#e1d6bd;--well:#f1ead9;--tabbg:rgba(255,253,247,.97);--tqt:#0c7f76;--goldt:#9a6f12;--ink:#0a1c48;--mute:#566082;--red:#c0392b;--pop:#0a1c48}
+html[data-theme=light] body{color-scheme:light}
+html[data-theme=light] .streak,html[data-theme=light] .toast{color:#f6f1e3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;color-scheme:dark;display:flex;justify-content:center}
+h1,h2,h3{font-family:"El Messiri",Georgia,serif;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.app{width:100%;max-width:440px;height:100%;background:var(--navy);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media(min-width:520px){body{align-items:center;padding:20px}.app{height:min(880px,100%);border-radius:36px;border:1px solid var(--sep);box-shadow:0 30px 80px rgba(0,0,0,.5)}}
+main{flex:1;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 18px 100px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hd .hi{font-size:14px;color:var(--mute)}
+.pill{border:1px solid var(--goldt);color:var(--goldt);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;background:none;cursor:pointer;min-height:32px}
+.hero{background:var(--navy2);border-radius:26px;padding:20px;position:relative;overflow:hidden}
+.hero svg.r{position:absolute;right:-50px;top:-50px;width:200px;opacity:.18}
+.lbl{font-size:13px;color:var(--mute)}
+.bal{font:700 40px/1 "El Messiri",serif;color:var(--goldt);font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.tq{color:var(--tqt)}.gold{color:var(--goldt)}.mute{color:var(--mute)}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-top:12px}
+.bar{height:10px;border-radius:5px;background:var(--well);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--tq);border-radius:5px;transition:width .4s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:999px;border:0;font-weight:800;font-size:16px;cursor:pointer}
+.b-gold{background:var(--gold);color:#14224a}.b-tq{background:var(--tq);color:#06263a}.b-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.acts button{background:var(--card);border:0;border-radius:18px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;min-height:76px}
+.acts button:disabled{opacity:.4;cursor:not-allowed}
+.acts svg{width:24px;height:24px;stroke:var(--tqt);fill:none;stroke-width:1.8}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.sec h3{font-size:22px}
+.tx{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--sep);font-size:15px}
+.tx small{display:block;color:var(--mute);font-size:12px}
+.tx b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.streak{display:flex;gap:10px;align-items:center;background:var(--pop);color:#14224a;border-radius:18px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:14px}
+.empty{text-align:center;padding:26px 10px;color:var(--mute)}
+nav.tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--tabbg);border-top:1px solid var(--sep);padding:6px 6px max(8px,env(safe-area-inset-bottom))}
+nav.tabs button{background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:6px 0;cursor:pointer;min-height:52px}
+nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs button[aria-current=page]{color:var(--goldt)}
+.sheet{position:absolute;inset:0;background:rgba(3,8,22,.6);display:none;align-items:flex-end;z-index:30}
+.sheet.on{display:flex}
+.panel{background:var(--navy2);width:100%;border-radius:26px 26px 0 0;padding:20px 18px max(22px,env(safe-area-inset-bottom));max-height:90%;overflow-y:auto}
+.panel h2{font-size:26px;margin-bottom:12px}
+label{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--navy);padding:10px 14px;font-size:16px;color:var(--ink)}
+textarea{min-height:96px;resize:vertical;font:16px/1.4 Figtree,sans-serif}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:700;cursor:pointer;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14224a}
+.prev{background:var(--navy);border-radius:16px;padding:14px;margin:14px 0;font-size:15px}
+.row{display:flex;gap:8px;margin-top:14px}
+.toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-120px);background:var(--pop);color:#14224a;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:40;transition:transform .25s;max-width:90%;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid transparent;border-radius:18px;padding:14px;margin-top:10px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--gold)}
+.opt b{display:block;font-size:17px}
+.opt span{font-size:14px;color:var(--mute)}
+.alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:12px 0 8px}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--sep);font-size:15px}
+.demo{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
+.onb{position:absolute;inset:0;background:var(--navy);z-index:50;display:flex;flex-direction:column;padding:max(28px,env(safe-area-inset-top)) 22px 26px;overflow-y:auto}
+.onb h1{font-size:40px;margin:18px 0 12px}
+.onb[hidden]{display:none}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:5px;border-radius:3px;background:var(--sep)}.dots i.on{background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ros" viewBox="-100 -100 200 200"><g fill="none" stroke="#35c9bf" stroke-width="1"><polygon points="0,-96 28,-28 96,0 28,28 0,96 -28,28 -96,0 -28,-28"/><polygon points="68,-68 38,0 68,68 0,38 -68,68 -38,0 -68,-68 0,-38"/><circle r="40"/><circle r="70"/></g></symbol>
+<symbol id="qlogo" viewBox="0 0 100 100"><circle cx="48" cy="46" r="31" fill="none" stroke="#e9bd5b" stroke-width="12" stroke-dasharray="160 35" transform="rotate(25 48 46)"/><path d="M60 66 L86 92 L70 92 L50 72 Z" fill="#e9bd5b"/><rect x="34" y="48" width="7" height="14" fill="#e9bd5b"/><rect x="44" y="41" width="7" height="21" fill="#e9bd5b"/><rect x="54" y="33" width="7" height="29" fill="#e9bd5b"/><path d="M28 70 C45 64 62 52 76 32" stroke="#e9bd5b" stroke-width="5" fill="none"/><path d="M68 30 L82 24 L80 40 Z" fill="#e9bd5b"/></symbol>
+</svg>
+<div class="app" id="app">
+<main id="main"></main>
+<nav class="tabs" aria-label="Bo'limlar">
+<button data-t="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>Asosiy</button>
+<button data-t="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Maqsadlar</button>
+<button data-t="port"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Portfel</button>
+<button data-t="prof"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</button>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="onb" id="onb" hidden></div>
+</div>
+
+<script>
+{
+const KEY='qaytim_ilova_v1', TH=50000, FEE=0.0086;
+const POTS={omonat:['Omonat','Hamkor bank omonati, eng tinch','#35c9bf'],oltin:['Oltin','Qadrini saqlaydi','#e9bd5b'],aksiya:['Fond bozori','UZSE, narxi tushishi ham mumkin','#8fa6ff']};
+const TIERS={qadam:['Qadam',0,'350 000 so\'mgacha bepul, keyin 3 990 so\'m/oy'],baraka:['Baraka',9900,'Qaytim 2x, halol aksiyalar, 5 maqsad'],xazina:['Xazina',19900,'Cheksiz maqsad, chuqur tahlil']};
+const fresh=()=>({onb:true,name:'',step:1000,pot:'omonat',tier:'qadam',paused:false,weekly:0,tx:[],sweeps:[],goals:[],tab:'home'});
+let S;
+const load=d=>{try{S=d&&d.tx?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.tx)S=fresh()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\u00a0|,/g,' ')+" so'm";
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const mult=()=>S.tier==='qadam'?1:2;
+const roundUp=(a,s)=>(s-a%s)%s;
+// derived ledger
+const pot=()=>S.tx.reduce((t,x)=>t+(x.type==='out'?-(x.fp||0):x.r),0)-S.sweeps.reduce((t,x)=>t+x.amt,0);
+const invested=()=>S.sweeps.reduce((t,x)=>t+x.net,0)-S.tx.reduce((t,x)=>t+(x.type==='out'?(x.fi||0):0),0);
+const total=()=>pot()+invested();
+const allocated=()=>S.goals.reduce((t,g)=>t+g.saved,0);
+const nextGoal=()=>S.goals.find(g=>g.saved<g.target);
+const potOf=g=>{let k=(g&&g.pot)||S.pot;if(k==='aksiya'&&S.tier==='qadam')k='omonat';return k};
+const streak=()=>{const days=new Set(S.tx.filter(x=>x.type!=='out').map(x=>x.d));let n=0,d=new Date();while(days.has(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))){n++;d.setDate(d.getDate()-1)}return n};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+const icon={plus:'<path d="M12 5v14M5 12h14"/>',text:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',out:'<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icon[k]}</svg>`;
+
+// screens
+const V={
+home(){const p=pot(),pct=Math.min(100,p/TH*100),st=streak();
+return `<div class="hd"><span class="hi">Salom${S.name?', '+esc(S.name):''}</span><span style="display:flex;gap:8px"><button class="pill" data-act="theme" aria-label="Rejimni almashtirish">${document.documentElement.dataset.theme==='light'?"Qorong'u":"Yorug'"}</button><button class="pill" data-go="prof">${TIERS[S.tier][0]}</button></span></div>
+<div class="hero"><svg class="r" aria-hidden="true"><use href="#ros"/></svg>
+<div class="lbl">Portfelingiz</div><div class="bal">${fmt(invested())}</div>
+<div class="lbl tq">${S.paused?'Avto-qaytim pauzada':'Avto-qaytim faol · qadam '+fmt(S.step)+(mult()>1?' · 2x':'')}</div>
+<div class="card" style="background:var(--well)"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Qaytim sandig'i</b><span class="mute">${fmt(p)} / ${fmt(TH)}</span></div><div class="lbl" style="margin-top:4px">Hali kartadan yechilmagan, faqat hisoblanmoqda</div>
+<div class="bar"><i style="width:${pct}%"></i></div>
+<button class="btn b-gold" data-act="sweep" ${p<TH?'disabled':''}>${p<TH?'Yana '+fmt(TH-p)+' qoldi':'Kartadan '+fmt(TH)+' yechib yo\'naltirish'}</button>
+<div class="lbl" style="margin-top:8px;text-align:center">${(()=>{const g=nextGoal();return 'Keyingi yo\'nalish: '+(g?esc(g.name)+' → ':'')+POTS[potOf(g)][0]})()}</div></div></div>
+<div class="acts"><button data-act="buy">${svg('plus')}Xarid qo'shish</button><button data-act="paste">${svg('text')}Bildirishnoma</button><button data-act="out" ${invested()<=0?'disabled title="Portfel hali bo\'sh"':''}>${svg('out')}Portfeldan qaytarish</button></div>
+${st>1?`<div class="streak"><svg width="26" height="26" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="0,-46 13,-13 46,0 13,13 0,46 -13,13 -46,0 -13,-13" fill="#c9a23e"/></svg>${st} kun ketma-ket jamg'ardingiz. Zo'r ketyapsiz!</div>`:''}
+<div class="sec"><h3>So'nggi amallar</h3><span class="mute" style="font-size:13px">${S.tx.length} ta</span></div>
+${S.tx.length?S.tx.slice(0,8).map(txRow).join(''):`<div class="empty">Hali xarid yo'q. "Xarid qo'shish"ni bosing yoki Profil bo'limidan namuna ma'lumot yuklang.</div>`}
+<p class="demo">Demo: haqiqiy pul harakatlanmaydi, ma'lumot faqat shu brauzerda.</p>`},
+goals(){const ng=nextGoal();
+return `<div class="hd"><h2 style="font-size:30px">Maqsadlar</h2></div>
+<div class="card"><div class="lbl">Har safar sandiq 50 000 so'mga yetganda kartadan bir marta yechiladi va navbatdagi maqsadga, uning yo'nalishiga yuboriladi.</div></div>
+${S.goals.length?S.goals.map((g,i)=>{const p=Math.min(100,g.saved/g.target*100);return `<div class="card"><div style="display:flex;justify-content:space-between"><b>${esc(g.name)}</b><span class="gold">${Math.round(p)}%</span></div>
+<div class="lbl tq" style="margin-top:2px">Yo'nalish: ${POTS[potOf(g)][0]}${g===ng?' · navbatda':''}</div>
+<div class="bar"><i style="width:${p}%"></i></div><div class="lbl">${fmt(g.saved)} / ${fmt(g.target)}</div>
+<div class="row"><button class="btn b-line" data-act="first" data-i="${i}" style="min-height:44px" ${g===ng?'disabled':''}>${g===ng?'Navbatda':'Navbatga qo\'yish'}</button><button class="btn b-line" data-act="delgoal" data-i="${i}" style="min-height:44px;width:auto;padding:0 18px" aria-label="Maqsadni o'chirish">O'chirish</button></div></div>`}).join(''):'<div class="empty">Maqsad yo\'q. Masalan: noutbuk, sayohat yoki favqulodda zaxira.</div>'}
+<button class="btn b-gold" data-act="newgoal" style="margin-top:16px">Yangi maqsad</button>
+<p class="demo">Maqsad to'lgach, keyingi 50 000 so'm navbatdagi maqsadga o'tadi.</p>`},
+port(){const inv=invested(),by={};S.sweeps.forEach(s=>by[s.pot]=(by[s.pot]||0)+s.net);const sum=Object.values(by).reduce((a,b)=>a+b,0)||1;
+return `<div class="hd"><h2 style="font-size:30px">Portfel</h2></div>
+<div class="hero"><svg class="r" aria-hidden="true"><use href="#ros"/></svg><div class="lbl">Yo'naltirilgan mablag'</div><div class="bal">${fmt(inv)}</div>
+<div class="alloc">${Object.keys(POTS).map(k=>by[k]?`<i style="width:${by[k]/sum*100}%;background:${POTS[k][2]}"></i>`:'').join('')||'<i style="width:100%;background:var(--sep)"></i>'}</div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px">${Object.keys(POTS).map(k=>`<span><b style="color:${POTS[k][2]}">■</b> ${POTS[k][0]} ${fmt(by[k]||0)}</span>`).join('')}</div></div>
+<div class="sec"><h3>Standart yo'nalish</h3></div><p class="lbl" style="margin:-4px 0 4px">Maqsadsiz yoki to'lgan maqsaddan ortgan pul shu yerga tushadi.</p>
+${Object.keys(POTS).map(k=>`<button class="opt" data-act="pot" data-k="${k}" aria-pressed="${S.pot===k}"><div><b>${POTS[k][0]}</b><span>${POTS[k][1]}${k==='aksiya'&&S.tier==='qadam'?' · Baraka tarifida':''}</span></div></button>`).join('')}
+<div class="sec"><h3>Yo'naltirishlar</h3></div>
+${S.sweeps.length?S.sweeps.slice().reverse().map(s=>`<div class="tx"><span>${POTS[s.pot][0]}<small>${s.d} · ${s.goal?esc(s.goal)+' · ':''}kartadan ${fmt(s.amt)} · komissiya ${fmt(s.amt-s.net)}</small></span><b class="gold">${fmt(s.net)}</b></div>`).join(''):'<div class="empty">Sandiq 50 000 so\'mga yetganda birinchi yo\'naltirish shu yerda ko\'rinadi.</div>'}
+<p class="demo">Komissiya taxminan 0,86% va faqat yo'naltirishda olinadi. Daromad kafolatlanmaydi.</p>`},
+prof(){const free=S.tier==='qadam'&&invested()<350000;
+return `<div class="hd"><h2 style="font-size:30px">Profil</h2></div>
+<div class="card"><label for="pName" style="margin-top:0">Ismingiz</label><input id="pName" value="${esc(S.name)}" placeholder="Masalan, Aziza" autocomplete="given-name"></div>
+<div class="card"><b>Yaxlitlash qadami</b><div class="seg" style="margin-top:10px">${[1000,5000,10000].map(s=>`<button data-act="step" data-s="${s}" aria-pressed="${S.step===s}">${fmt(s).replace(" so'm",'')}</button>`).join('')}</div>
+<label for="pWeekly">Haftalik avto-qaytim (xarid kiritmasangiz ham)</label><select id="pWeekly">${[0,10000,15000,25000].map(v=>`<option value="${v}" ${S.weekly===v?'selected':''}>${v?fmt(v)+' / hafta':'O\'chiq'}</option>`).join('')}</select>
+<div class="row"><button class="btn b-line" data-act="pause" style="min-height:44px">${S.paused?'Avto-qaytimni yoqish':'Avto-qaytimni pauza qilish'}</button></div></div>
+<div class="sec"><h3>Tarif</h3></div>
+${Object.keys(TIERS).map(k=>`<button class="opt" data-act="tier" data-k="${k}" aria-pressed="${S.tier===k}"><div><b>${TIERS[k][0]} · ${TIERS[k][1]?fmt(TIERS[k][1])+'/oy':'0 so\'m'}</b><span>${TIERS[k][2]}</span></div></button>`).join('')}
+<p class="lbl" style="margin-top:10px">${free?'Hozir bepul: portfel 350 000 so\'mdan kam.':'Birinchi 30 kun bepul.'}</p>
+<div class="sec"><h3>Ma'lumotlar</h3></div>
+<div class="sec"><h3>Ko'rinish</h3></div><div class="seg"><button data-act="theme" data-th="dark" aria-pressed="${document.documentElement.dataset.theme!=='light'}">Qorong'u</button><button data-act="theme" data-th="light" aria-pressed="${document.documentElement.dataset.theme==='light'}">Yorug'</button></div>
+<div class="row"><button class="btn b-tq" data-act="seed">Namuna yuklash</button><button class="btn b-line" data-act="copy">Nusxa olish</button></div>
+<div class="row"><button class="btn b-line" data-act="reset" style="color:var(--red)">Hammasini o'chirish</button></div>
+<p class="demo">Karta raqami, PIN yoki parol hech qachon so'ralmaydi.</p>`}
+};
+const txRow=x=>{const lab={buy:x.m,add:x.m||'Qo\'lda qo\'shildi',out:'Portfeldan kartaga qaytarildi'}[x.type];
+return `<div class="tx"><span>${esc(lab)}<small>${x.d}${x.type==='buy'?' · '+fmt(x.a):''}</small></span><b class="${x.type==='out'?'':'tq'}">${x.type==='out'?'−':'+'}${fmt(x.r)}</b></div>`};
+
+const render=()=>{if(S.onb){onb(0);return}$('onb').hidden=true;$('main').innerHTML=V[S.tab]();$('main').scrollTop=0;
+document.querySelectorAll('nav.tabs button').forEach(b=>{if(b.dataset.t===S.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+const n=$('pName');if(n)n.addEventListener('change',()=>{S.name=n.value.trim().slice(0,30);save()});
+const w=$('pWeekly');if(w)w.addEventListener('change',()=>{S.weekly=+w.value;S.lastW=Date.now();save();toast(S.weekly?'Haftalik avto-qaytim yoqildi':'Haftalik avto-qaytim o\'chirildi')});
+save()};
+
+// sheets
+const open=html=>{$('panel').innerHTML=html;$('sheet').classList.add('on');const f=$('panel').querySelector('input,textarea');if(f)setTimeout(()=>f.focus(),50)};
+const close=()=>$('sheet').classList.remove('on');
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const buySheet=(m='',a='')=>{open(`<h2>Xarid qo'shish</h2>
+<label for="bM">Do'kon yoki xarid</label><input id="bM" value="${esc(m)}" placeholder="Masalan, Korzinka">
+<label for="bA">Summa, so'm</label><input id="bA" inputmode="numeric" value="${a}" placeholder="36 900">
+<div class="prev" id="bP">Summani kiriting</div>
+<div class="row"><button class="btn b-line" data-act="close">Bekor</button><button class="btn b-gold" data-act="savebuy">Saqlash</button></div>`);
+const up=()=>{const v=parseInt($('bA').value.replace(/\D/g,''))||0;const r=roundUp(v,S.step)*mult();$('bP').innerHTML=v?`${fmt(v)} → ${fmt(v+roundUp(v,S.step))}<br><b class="tq">+${fmt(r)} sandiqqa</b>${mult()>1?' <span class="gold">(2x)</span>':''}${r===0?'<br><span class="mute">Summa yaxlit, qaytim yo\'q</span>':''}`:'Summani kiriting'};
+$('bA').addEventListener('input',up);up()};
+
+const parse=t=>{const s=t.replace(/\u00a0/g,' ');
+if(/(popoln|kirim|tushdi|zachisl|postuplen|пополн|зачисл|поступ|возврат|qaytarildi)/i.test(s))return{skip:'Bu kirim yoki qaytarish, qaytim hisoblanmaydi.'};
+const m=s.match(/(\d{1,3}(?:[ .,]\d{3})+|\d{4,})(?:[.,]\d{2})?\s*(?:so'?m|sum|uzs|сум)/i)||s.match(/(?:summa|сумма|oplata|оплата|to'lov|pokupka|покупка)\D{0,12}(\d{1,3}(?:[ .,]\d{3})+|\d{4,})/i);
+if(!m)return{};const a=parseInt(m[1].replace(/\D/g,''));
+const mm=s.match(/(?:magazin|магазин|do'kon|merchant|at|в|:)\s*([A-Za-zА-Яа-яЎўҚқҒғҲҳʻ'\- ]{3,24})/)||s.match(/([A-Z][A-Za-z]{2,}(?: [A-Z][A-Za-z]+)?)/);
+return{a,m:mm?mm[1].replace(/\s*\b(karta|kartasi|card|карта|uzs|sum|so'?m)\b.*$/i,'').trim():''}};
+const pasteSheet=()=>{open(`<h2>Bildirishnoma matni</h2>
+<p class="mute" style="font-size:14px;margin:0">Bank ilovasi bildirishnomasi yoki SMS matnini shu yerga qo'ying. Matn telefondan chiqmaydi.</p>
+<label for="pT">Matn</label><textarea id="pT" placeholder="Masalan: Pokupka 36 900 UZS, Korzinka, karta *1234"></textarea>
+<div class="prev" id="pP">Matn kutilmoqda</div>
+<div class="row"><button class="btn b-line" data-act="close">Bekor</button><button class="btn b-gold" data-act="pasteok" id="pOk" disabled>Tekshirib saqlash</button></div>`);
+$('pT').addEventListener('input',()=>{const r=parse($('pT').value);$('pOk').disabled=!r.a;
+$('pP').innerHTML=r.skip?esc(r.skip):r.a?`Summa: <b>${fmt(r.a)}</b><br>Do'kon: <b>${esc(r.m||'aniqlanmadi, keyingi oynada yozasiz')}</b>`:'Summa topilmadi. Matnni tekshiring yoki qo\'lda kiriting.'})};
+
+const outSheet=()=>{const max=invested();open(`<h2>Portfeldan qaytarish</h2>
+<p class="mute" style="margin:0 0 6px">Portfelda: <b class="gold">${fmt(max)}</b>. Broker sotib, odatda 1–3 ish kunida kartangizga qaytaradi. Sandiqdagi qaytim hali kartadan yechilmagan, uni qaytarish shart emas.</p>
+<label for="oA">Summa, so'm</label><input id="oA" inputmode="numeric" placeholder="${Math.min(max,50000)}">
+<div class="seg" style="margin-top:10px"><button data-act="oq" data-v="0.25">25%</button><button data-act="oq" data-v="0.5">50%</button><button data-act="oq" data-v="1">Hammasi</button></div>
+<div class="row"><button class="btn b-line" data-act="close">Bekor</button><button class="btn b-gold" data-act="outok">Qaytarish</button></div>`)};
+
+const goalSheet=()=>open(`<h2>Yangi maqsad</h2>
+<label for="gN">Nomi</label><input id="gN" placeholder="Masalan, Noutbuk">
+<label for="gT">Kerakli summa, so'm</label><input id="gT" inputmode="numeric" placeholder="3 000 000">
+<label>Pul qayerga yo'naltirilsin</label><div class="seg" id="gP">${Object.keys(POTS).map(k=>`<button data-act="gpot" data-k="${k}" aria-pressed="${S.pot===k}">${POTS[k][0].replace('Halol aksiyalar','Fond bozori')}</button>`).join('')}</div>
+<div class="row"><button class="btn b-line" data-act="close">Bekor</button><button class="btn b-gold" data-act="goalok">Qo'shish</button></div>`);
+
+const addTx=(type,m,a,r)=>{S.tx.unshift({id:Date.now()+Math.random(),type,m,a,r,d:today()})};
+
+// onboarding
+const onb=i=>{const o=$('onb');o.hidden=false;const dots=`<div class="dots">${[0,1,2,3].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
+const pages=[
+`${dots}<svg width="72" height="72" style="margin-top:40px" aria-hidden="true"><use href="#qlogo"/></svg><h1>Har bir qaytim — kelajak uchun qadam</h1><p class="mute">Har xariddagi qaytim sandiqda hisoblanib boradi. Sandiq 50 000 so'mga yetganda kartangizdan bir marta yechilib, maqsadingizga qarab omonat, oltin yoki fond bozoriga yo'naltiriladi.</p><div style="flex:1"></div><button class="btn b-gold" data-ob="1">Boshlash</button>`,
+`${dots}<h1>Qancha yaxlitlaymiz?</h1><p class="mute">Kattaroq qadam, tezroq jamg'arma.</p>${[[1000,'Sezilmas','14 500 → 15 000, +500'],[5000,'Muvozanatli','14 500 → 15 000, +500; 11 200 → 15 000, +3 800'],[10000,'Tez','14 500 → 20 000, +5 500']].map(x=>`<button class="opt" data-ob-step="${x[0]}" aria-pressed="${S.step===x[0]}"><div><b>${fmt(x[0])} · ${x[1]}</b><span>${x[2]}</span></div></button>`).join('')}<div style="flex:1"></div><button class="btn b-gold" data-ob="2">Davom etish</button>`,
+`${dots}<h1>Pul qayerga yo'naltirilsin?</h1><p class="mute">Har 50 000 so'm shu yerga boradi. Har maqsadga alohida ham tanlasa bo'ladi.</p>${Object.keys(POTS).map(k=>`<button class="opt" data-ob-pot="${k}" aria-pressed="${S.pot===k}"><div><b>${POTS[k][0]}</b><span>${POTS[k][1]}</span></div></button>`).join('')}<div style="flex:1"></div><button class="btn b-gold" data-ob="3">Davom etish</button>`,
+`${dots}<h1>Birinchi maqsadingiz</h1><p class="mute">Nima uchun yig'yapsiz? Keyinroq ham qo'shsa bo'ladi.</p><label for="oN">Ismingiz</label><input id="oN" placeholder="Masalan, Aziza"><label for="oG">Maqsad</label><input id="oG" placeholder="Masalan, Noutbuk"><label for="oT">Summa, so'm</label><input id="oT" inputmode="numeric" placeholder="3 000 000"><div style="flex:1;min-height:20px"></div><button class="btn b-gold" data-ob="done">Tayyor</button>`];
+o.innerHTML=pages[i]};
+$('onb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.obStep){S.step=+b.dataset.obStep;onb(1)}
+else if(b.dataset.obPot){S.pot=b.dataset.obPot;onb(2)}
+else if(b.dataset.ob==='done'){S.name=$('oN').value.trim().slice(0,30);const g=$('oG').value.trim(),t=parseInt($('oT').value.replace(/\D/g,''));if(g&&t)S.goals.push({name:g.slice(0,40),target:t,saved:0,pot:S.pot});S.onb=false;render();toast('Xush kelibsiz! Birinchi xaridni qo\'shing')}
+else if(b.dataset.ob)onb(+b.dataset.ob)});
+
+// actions
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#onb'))return;
+if(b.dataset.t){S.tab=b.dataset.t;render();return}
+const a=b.dataset.act;if(b.dataset.go){S.tab=b.dataset.go;render();return}if(!a)return;
+if(a==='close')close();
+else if(a==='buy')buySheet();
+else if(a==='paste')pasteSheet();
+else if(a==='out'){if(invested()<=0){toast('Portfel hali bo\'sh: sandiq 50 000 ga yetsin');return}outSheet()}
+else if(a==='pasteok'){const r=parse($('pT').value);buySheet(r.m,r.a)}
+else if(a==='savebuy'){const v=parseInt($('bA').value.replace(/\D/g,''))||0;if(v<100||v>100000000){toast('Summani tekshiring');return}
+if(S.paused){toast('Avto-qaytim pauzada. Profildan yoqing');return}
+const r=roundUp(v,S.step)*mult();addTx('buy',($('bM').value.trim()||'Xarid').slice(0,40),v,r);close();render();toast(r?`+${fmt(r)} sandiqqa tushdi`:'Summa yaxlit, qaytim yo\'q')}
+else if(a==='oq'){$('oA').value=Math.floor(invested()*+b.dataset.v)}
+else if(a==='outok'){const v=parseInt($('oA').value.replace(/\D/g,''))||0,max=invested();if(!v||v>max){toast(v>max?'Mavjud summadan ko\'p':'Summani kiriting');return}
+S.tx.unshift({id:Date.now(),type:'out',m:'',a:0,r:v,fp:0,fi:v,d:today()});
+let over=allocated()-invested();for(const g of S.goals){if(over<=0)break;const c=Math.min(g.saved,over);g.saved-=c;over-=c}
+close();render();toast(`${fmt(v)} kartaga qaytariladi, 1–3 ish kunida (demo)`)}
+else if(a==='sweep'){if(pot()<TH)return;const g=nextGoal(),k=potOf(g),fee=Math.round(TH*FEE),net=TH-fee;
+S.sweeps.push({pot:k,amt:TH,net,goal:g?g.name:'',d:today()});if(g)g.saved=Math.min(g.target,g.saved+net);
+render();toast(`Kartadan ${fmt(TH)} yechildi → ${g?g.name+', ':''}${POTS[k][0].toLowerCase()} (demo)`)}
+else if(a==='first'){const i=+b.dataset.i;const [g]=S.goals.splice(i,1);S.goals.unshift(g);render()}
+else if(a==='gpot'){document.querySelectorAll('#gP button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+else if(a==='newgoal')goalSheet();
+else if(a==='goalok'){const n=$('gN').value.trim(),t=parseInt($('gT').value.replace(/\D/g,''));if(!n||!t){toast('Nomi va summani kiriting');return}
+const lim=S.tier==='qadam'?1:S.tier==='baraka'?5:99;if(S.goals.length>=lim){toast(`${TIERS[S.tier][0]} tarifida ${lim} ta maqsad`);return}
+const gp=document.querySelector('#gP button[aria-pressed=true]');S.goals.push({name:n.slice(0,40),target:t,saved:0,pot:gp?gp.dataset.k:S.pot});close();render()}
+else if(a==='alloc'){const g=S.goals[+b.dataset.i],free=total()-allocated();const c=Math.min(free,g.target-g.saved);if(c<=0){toast(free<=0?'Taqsimlanmagan jamg\'arma yo\'q':'Maqsad to\'lgan');return}g.saved+=c;render();toast(`${fmt(c)} "${g.name}"ga ajratildi`)}
+else if(a==='delgoal'){S.goals.splice(+b.dataset.i,1);render()}
+else if(a==='pot'){S.pot=b.dataset.k;render();if(S.pot==='aksiya'&&S.tier==='qadam')toast('Halol aksiyalar Baraka tarifida ochiladi')}
+else if(a==='theme'){const h=document.documentElement,n=b.dataset.th||(h.dataset.theme==='light'?'dark':'light');h.dataset.theme=n;try{localStorage.setItem('qaytim_theme',n)}catch(e){}render()}
+else if(a==='step'){S.step=+b.dataset.s;render()}
+else if(a==='pause'){S.paused=!S.paused;render()}
+else if(a==='tier'){S.tier=b.dataset.k;render();toast(TIERS[S.tier][0]+' tanlandi (demo, to\'lov olinmaydi)')}
+else if(a==='seed'){const list=[['Korzinka',47300],['Yandex Go',18500],['Safia',32200],['Evos',41000],['Dorixona',27300],['Kofe',14500],['Uzum Market',126400],['Metro',2000],['Taksi',21700],['Havas',63800]];
+const d=new Date();list.forEach((x,i)=>{const dd=new Date(d);dd.setDate(d.getDate()-Math.floor(i/2));const ds=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');S.tx.push({id:Date.now()+i,type:'buy',m:x[0],a:x[1],r:roundUp(x[1],S.step)*mult(),d:ds})});
+S.tx.push({id:Date.now()+99,type:'add',m:'Hamkor keshbeki',a:0,r:2000,d:today()});S.tx.sort((a,b)=>a.d<b.d?1:-1);render();toast('Namuna ma\'lumot yuklandi')}
+else if(a==='copy'){navigator.clipboard?.writeText(JSON.stringify(S,null,1)).then(()=>toast('Nusxa olindi'),()=>toast('Nusxa olib bo\'lmadi'))}
+else if(a==='reset'){if(b.dataset.sure){const keep=S.tab;S=fresh();save();render()}else{b.dataset.sure=1;b.textContent='Ishonchingiz komilmi? Yana bosing'}}
+});
+
+const weekly=()=>{if(!S.weekly||S.paused||S.onb)return;const now=Date.now(),wk=7*864e5;if(!S.lastW){S.lastW=now;return}let n=0;while(now-S.lastW>=wk&&n<8){S.lastW+=wk;n++;addTx('add','Haftalik avto-qaytim',0,S.weekly)}if(n)setTimeout(()=>toast(`Haftalik avto-qaytim: +${fmt(S.weekly*n)}`),600)};
+const start=d=>{load(d);weekly();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
