@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Qaytim-Invest ilovasi</title>
-<meta name="claude:search" content="Qaytim-Invest mobil ilovasining ishlaydigan demo versiyasi: xarid qo'shasiz yoki bank bildirishnomasi matnini qo'yasiz, qaytim yaxlitlanib sandiqqa tushadi, 50 000 so'mda savatga yo'naltiriladi. Maqsadlar, portfel, yechib olish va tariflar bor, ma'lumot brauzerda saqlanadi. To'q ko'k, firuza va oltin rangli, girih naqshli round-up jamg'arma ilovasi.">
+<meta name="description" content="Qaytim-Invest: har xariddagi qaytimni sandiqda yig'ing, 50 000 so'mda maqsadingizga yo'naltiring.">
 <script>try{var t=localStorage.getItem("qaytim_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
@@ -109,7 +109,6 @@ const fresh=()=>({onb:true,name:'',step:1000,pot:'omonat',tier:'qadam',paused:fa
 let S;
 const load=d=>{try{S=d&&d.tx?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.tx)S=fresh()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-window.claude?.hot?.snapshot?.(()=>S);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\u00a0|,/g,' ')+" so'm";
@@ -145,7 +144,7 @@ ${S.card?'':cardBox()}<div class="card" style="background:var(--well)"><div styl
 ${st>1?`<div class="streak"><svg width="26" height="26" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="0,-46 13,-13 46,0 13,13 0,46 -13,13 -46,0 -13,-13" fill="#c9a23e"/></svg>${st} kun ketma-ket jamg'ardingiz. Zo'r ketyapsiz!</div>`:''}
 <div class="sec"><h3>So'nggi amallar</h3><span class="mute" style="font-size:13px">${S.tx.length} ta</span></div>
 ${S.tx.length?S.tx.slice(0,8).map(txRow).join(''):`<div class="empty">Hali xarid yo'q. "Xarid qo'shish"ni bosing yoki Profil bo'limidan namuna ma'lumot yuklang.</div>`}
-<p class="demo">Demo: haqiqiy pul harakatlanmaydi, ma'lumot faqat shu brauzerda.</p>`},
+<p class="demo">Ma'lumotlaringiz shu qurilmada saqlanadi.</p>`},
 goals(){const ng=nextGoal();
 return `<div class="hd"><h2 style="font-size:30px">Maqsadlar</h2></div>
 <div class="card"><div class="lbl">Har safar sandiq 50 000 so'mga yetganda kartadan bir marta yechiladi va navbatdagi maqsadga, uning yo'nalishiga yuboriladi.</div></div>
@@ -177,9 +176,10 @@ ${Object.keys(TIERS).map(k=>`<button class="opt" data-act="tier" data-k="${k}" a
 <p class="lbl" style="margin-top:10px">${free?'Hozir bepul: portfel 350 000 so\'mdan kam.':'Birinchi 30 kun bepul.'}</p>
 <div class="sec"><h3>Ma'lumotlar</h3></div>
 <div class="sec"><h3>Ko'rinish</h3></div><div class="seg"><button data-act="theme" data-th="dark" aria-pressed="${document.documentElement.dataset.theme!=='light'}">Qorong'u</button><button data-act="theme" data-th="light" aria-pressed="${document.documentElement.dataset.theme==='light'}">Yorug'</button></div>
-<div class="row"><button class="btn b-tq" data-act="seed">Namuna yuklash</button><button class="btn b-line" data-act="copy">Nusxa olish</button></div>
+<div class="row"><button class="btn b-tq" data-act="seed">Namuna ma'lumot yuklash</button></div>
 <div class="row"><button class="btn b-line" data-act="reset" style="color:var(--red)">Hammasini o'chirish</button></div>
-<p class="demo">Karta raqami, PIN yoki parol hech qachon so'ralmaydi.</p>`}
+<div class="sec"><h3>Yordam</h3></div><div class="card"><a href="maxfiylik.html" style="color:var(--ink);display:block;padding:6px 0">Maxfiylik siyosati</a><a href="https://qaytim-invest.netlify.app/" style="color:var(--ink);display:block;padding:6px 0">Qaytim-Invest sayti</a></div>
+<p class="demo">Sinov versiyasi 1.0: hisob-kitoblar shu qurilmada yuritiladi, to'lov hamkorlari ulanguncha kartadan pul yechilmaydi.</p>`}
 };
 const txRow=x=>{const lab={buy:x.m,add:x.m||'Qo\'lda qo\'shildi',out:'Portfeldan kartaga qaytarildi'}[x.type];
 return `<div class="tx"><span>${esc(lab)}<small>${x.d}${x.type==='buy'?' · '+fmt(x.a):''}</small></span><b class="${x.type==='out'?'':'tq'}">${x.type==='out'?'−':'+'}${fmt(x.r)}</b></div>`};
@@ -237,7 +237,7 @@ ${m==='card'?`<p class="mute" style="margin:12px 0 0">Karta raqami va SMS kod to
 <label>Karta turi</label><div class="seg" id="cB">${['Uzcard','Humo','Visa'].map((v,i)=>`<button data-act="cb" data-v="${v}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
 <label for="cL">Kartaning oxirgi 4 raqami</label><input id="cL" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">`
 :`<p class="mute" style="margin:12px 0 0">${m} ilovasi ochiladi va ruxsatni o'sha yerda tasdiqlaysiz. Har 50 000 so'mlik yechim ${m} hamyoningizdan olinadi, boshqa hech narsa olinmaydi. Istalgan payt ${m} sozlamalaridan uzib qo'yasiz.</p>`}
-<p class="demo">Demo: haqiqiy karta raqami yoki parol so'ralmaydi va hech qayerga yuborilmaydi.</p>
+<p class="demo">Karta raqami, PIN yoki SMS kod Qaytim-Invest'ga hech qachon kelmaydi.</p>
 <div class="row"><button class="btn b-line" data-act="close">Bekor</button><button class="btn b-gold" data-act="cardok" data-m="${m}">${m==='card'?'Kartani ulash':m+' bilan ulash'}</button></div>`)};
 const addTx=(type,m,a,r)=>{S.tx.unshift({id:Date.now()+Math.random(),type,m,a,r,d:today()})};
 
@@ -265,7 +265,7 @@ else if(a==='card')cardSheet();
 else if(a==='cm')cardSheet(b.dataset.v);
 else if(a==='cb'){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
 else if(a==='cardok'){const m=b.dataset.m;if(m==='card'){const l=$('cL').value.replace(/\D/g,'');if(l.length!==4){toast('Oxirgi 4 raqamni kiriting');return}
-S.card={via:'Karta',brand:document.querySelector('#cB [aria-pressed=true]').dataset.v,last4:l}}else S.card={via:m,brand:m,last4:''};close();render();toast(cardTxt()+' ulandi (demo)')}
+S.card={via:'Karta',brand:document.querySelector('#cB [aria-pressed=true]').dataset.v,last4:l}}else S.card={via:m,brand:m,last4:''};close();render();toast(cardTxt()+' ulandi')}
 else if(a==='uncard'){if(b.dataset.sure){S.card=null;render();toast('Karta uzildi')}else{b.dataset.sure=1;b.textContent='Ishonchingiz komilmi? Yana bosing'}}
 else if(a==='paste')pasteSheet();
 else if(a==='out'){if(invested()<=0){toast('Portfel hali bo\'sh: sandiq 50 000 ga yetsin');return}outSheet()}
@@ -277,10 +277,10 @@ else if(a==='oq'){$('oA').value=Math.floor(invested()*+b.dataset.v)}
 else if(a==='outok'){const v=parseInt($('oA').value.replace(/\D/g,''))||0,max=invested();if(!v||v>max){toast(v>max?'Mavjud summadan ko\'p':'Summani kiriting');return}
 S.tx.unshift({id:Date.now(),type:'out',m:'',a:0,r:v,fp:0,fi:v,d:today()});
 let over=allocated()-invested();for(const g of S.goals){if(over<=0)break;const c=Math.min(g.saved,over);g.saved-=c;over-=c}
-close();render();toast(`${fmt(v)} ${S.card?cardTxt()+'ga':'kartaga'} qaytariladi, 1–3 ish kunida (demo)`)}
+close();render();toast(`${fmt(v)} ${S.card?cardTxt()+'ga':'kartaga'} qaytariladi, 1–3 ish kunida`)}
 else if(a==='sweep'){if(pot()<TH)return;if(!S.card){toast('Avval karta yoki ilovani ulang');cardSheet();return}const g=nextGoal(),k=potOf(g),fee=Math.round(TH*FEE),net=TH-fee;
 S.sweeps.push({pot:k,amt:TH,net,goal:g?g.name:'',d:today()});if(g)g.saved=Math.min(g.target,g.saved+net);
-render();toast(`${cardTxt()}dan ${fmt(TH)} yechildi → ${g?g.name+', ':''}${POTS[k][0].toLowerCase()} (demo)`)}
+render();toast(`${cardTxt()}dan ${fmt(TH)} yechildi → ${g?g.name+', ':''}${POTS[k][0].toLowerCase()}`)}
 else if(a==='first'){const i=+b.dataset.i;const [g]=S.goals.splice(i,1);S.goals.unshift(g);render()}
 else if(a==='gpot'){document.querySelectorAll('#gP button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
 else if(a==='newgoal')goalSheet();
@@ -293,7 +293,7 @@ else if(a==='pot'){S.pot=b.dataset.k;render();if(S.pot==='aksiya'&&S.tier==='qad
 else if(a==='theme'){const h=document.documentElement,n=b.dataset.th||(h.dataset.theme==='light'?'dark':'light');h.dataset.theme=n;try{localStorage.setItem('qaytim_theme',n)}catch(e){}render()}
 else if(a==='step'){S.step=+b.dataset.s;render()}
 else if(a==='pause'){S.paused=!S.paused;render()}
-else if(a==='tier'){S.tier=b.dataset.k;render();toast(TIERS[S.tier][0]+' tanlandi (demo, to\'lov olinmaydi)')}
+else if(a==='tier'){S.tier=b.dataset.k;render();toast(TIERS[S.tier][0]+' tarifi tanlandi')}
 else if(a==='seed'){const list=[['Korzinka',47300],['Yandex Go',18500],['Safia',32200],['Evos',41000],['Dorixona',27300],['Kofe',14500],['Uzum Market',126400],['Metro',2000],['Taksi',21700],['Havas',63800]];
 const d=new Date();list.forEach((x,i)=>{const dd=new Date(d);dd.setDate(d.getDate()-Math.floor(i/2));const ds=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');S.tx.push({id:Date.now()+i,type:'buy',m:x[0],a:x[1],r:roundUp(x[1],S.step)*mult(),d:ds})});
 S.tx.push({id:Date.now()+99,type:'add',m:'Hamkor keshbeki',a:0,r:2000,d:today()});S.tx.sort((a,b)=>a.d<b.d?1:-1);render();toast('Namuna ma\'lumot yuklandi')}
@@ -303,7 +303,7 @@ else if(a==='reset'){if(b.dataset.sure){const keep=S.tab;S=fresh();save();render
 
 const weekly=()=>{if(!S.weekly||S.paused||S.onb)return;const now=Date.now(),wk=7*864e5;if(!S.lastW){S.lastW=now;return}let n=0;while(now-S.lastW>=wk&&n<8){S.lastW+=wk;n++;addTx('add','Haftalik avto-qaytim',0,S.weekly)}if(n)setTimeout(()=>toast(`Haftalik avto-qaytim: +${fmt(S.weekly*n)}`),600)};
 const start=d=>{load(d);weekly();render()};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+start();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script>
